@@ -1,0 +1,142 @@
+:root{
+  --fig-text: #27343B;
+  --fig-muted40: rgba(39,52,59,.40);
+  --fig-line6: rgba(39,52,59,.06);
+  --fig-brand: #276D73;     /* зелёный в заголовках/кнопках */
+  --fig-warm: #BEA185;      /* бежевый для «замка» */
+  --fig-radius: 8px;
+  --fig-radius-sm: 4px;
+  --fig-shadow: 0 6px 20px rgba(16,17,20,.06);
+  --fig-font: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, sans-serif;
+  --fig-label: "Raleway", var(--fig-font); /* замена ZT Neue Ralewe; подключу твой woff2 пришлёшь */
+}
+
+/* Контейнер как в макете 412px с адаптивом */
+.page{ max-width: clamp(320px, 100vw, 412px); }
+
+/* Заголовки секций «Даты бронирования», «Карта расположения» — 24/24, 500 */
+#tab-home h3{
+  margin: 4px 0 6px;
+  font: 500 24px/24px var(--fig-font);
+  color: var(--fig-text);
+}
+
+/* Карточка */
+#tab-home .home-card{
+  background: #fff;
+  border: 1px solid var(--fig-line6);
+  border-radius: var(--fig-radius);
+  box-shadow: var(--fig-shadow);
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+/* Заголовок «Villa Fir» — 36/48, 500 */
+#tab-home .home-title{
+  font: 500 36px/48px var(--fig-font);
+  color: var(--fig-text);
+  letter-spacing: 0;
+}
+
+/* Обложка 412x300, счётчик 56x26 (blur 5px, radius 4) + адаптив */
+#tab-home .home-cover{ position:relative; overflow:hidden; border-radius: var(--fig-radius); }
+#tab-home .home-cover img{
+  display:block; width:100%;
+  height: clamp(200px, 72vw, 300px);
+  object-fit: cover;
+}
+#tab-home .home-cover-count{
+  position:absolute; right:10px; bottom:10px;
+  min-width:56px; height:26px; padding:6px 10px;
+  display:flex; align-items:center; justify-content:center;
+  background: rgba(39,52,59,.30); backdrop-filter: blur(5px);
+  border-radius: 4px;
+  color:#fff; font: 400 14px/14px var(--fig-font);
+}
+
+/* Блок «Локация/Площадь/Комнаты/Доля» с линиями сверху/снизу */
+#tab-home .home-meta{
+  display:grid; gap:20px;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  border-top: 1px solid var(--fig-line6);
+  border-bottom: 1px solid var(--fig-line6);
+  padding: 16px 0;
+}
+#tab-home .home-meta .line{ display:flex; flex-direction:column; gap:6px; }
+#tab-home .home-meta .value{
+  font: 400 20px/20px var(--fig-font); color: var(--fig-text);
+}
+#tab-home .home-meta .label{
+  font: 600 16px/16px var(--fig-label); color: var(--fig-text);
+}
+
+/* Шапка месяца: «Ноябрь 2024» зелёным, стрелки слева/справа */
+#tab-home .month-head{ display:flex; align-items:center; justify-content:center; gap:10px; }
+#tab-home #month-label{ color: var(--fig-brand); font: 400 16px/16px var(--fig-font); }
+
+/* Сетка месяца: строго 7 колонок, клетки по макету 49x49, но резиновые */
+#tab-home .month-grid{
+  display:grid;
+  grid-template-columns: repeat(7, minmax(0,1fr));
+  gap: 6px;
+  justify-content:stretch;
+}
+#tab-home .month-grid .dow{
+  text-align:center; color: var(--fig-muted40);
+  font: 400 12px/12px var(--fig-font); padding:6px 0;
+}
+
+/* Клетка дня — квадрат (aspect-ratio), в базе 49x49 при ширине 412px */
+#tab-home .day{
+  width:100%; aspect-ratio:1/1;
+  border: 1px solid var(--fig-line6);
+  border-radius: var(--fig-radius-sm);
+  background: #fff;
+  color: var(--fig-text);
+  font: 400 clamp(12px, 3.3vw, 16px)/1 var(--fig-font);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; user-select:none;
+}
+#tab-home .day.out{ opacity:.35; }
+/* доступно — зелёная рамка; приоритет — бежевый фон; заблокировано — бежевый фон + замок */
+#tab-home .day.available{ border-color: var(--fig-brand); cursor:pointer; }
+#tab-home .day.priority{ border-color: var(--fig-warm); background: color-mix(in oklab, var(--fig-warm) 10%, white); cursor:pointer; }
+#tab-home .day.locked{ color: var(--fig-text); background: color-mix(in oklab, var(--fig-warm) 10%, white); }
+#tab-home .day.locked::after{
+  content:""; position:absolute; right:6px; bottom:6px; width:16px; height:16px;
+  background: var(--fig-warm);
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path fill="black" d="M4 7V5.5A4 4 0 0 1 12 5.5V7h1a1 1 0 0 1 1 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1h1zm2 0h4V5.5A2 2 0 0 0 6 5.5V7z"/></svg>') center/contain no-repeat;
+          mask:         url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path fill="black" d="M4 7V5.5A4 4 0 0 1 12 5.5V7h1a1 1 0 0 1 1 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1h1zm2 0h4V5.5A2 2 0 0 0 6 5.5V7z"/></svg>') center/contain no-repeat;
+}
+#tab-home .day.selected{ outline: 3px solid var(--fig-brand); }
+
+/* Кнопка «Забронировать» — бордер #276D73, фон прозрачный, текст зелёный */
+#tab-home .btn{ border:1px solid var(--fig-line6); background:#fff; color: var(--fig-text); padding:10px 14px; border-radius:4px; }
+#tab-home .btn:disabled{ opacity:.6; cursor:not-allowed; }
+#tab-home .btn.btn-primary{ border-color: var(--fig-brand); background: transparent; color: var(--fig-brand); }
+
+/* Блок «Контакт управляющего» + иконки 42x42 */
+#tab-home .manager{ display:flex; align-items:center; justify-content:space-between; gap:56px; }
+#tab-home .manager .muted{ color: var(--fig-text); opacity:.8; font: 500 16px/16px var(--fig-label); }
+#tab-home .manager .btn{ width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center; }
+
+/* Карта 372x240 (адаптив) с радиусом 4 */
+#tab-home .map iframe{ width:100%; height: clamp(200px, 58vw, 240px); border:0; border-radius:4px; }
+
+/* Разделительные линии (как Line 1/2 из макета) */
+#tab-home .home-meta{ border-top:1px solid var(--fig-line6); border-bottom:1px solid var(--fig-line6); }
+
+/* ===== Адаптивные правки (узкие телефоны) ===== */
+@media (max-width: 420px){
+  #tab-home .home-meta{ grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; }
+  #tab-home .manager{ gap: 20px; }
+}
+
+/* Самые маленькие (≤380px) — поджимаем шрифты и отступы */
+@media (max-width: 380px){
+  #tab-home .home-title{ font-size: 28px; line-height: 36px; }
+  #tab-home .home-meta .value{ font-size: 18px; }
+  #tab-home .home-cover img{ height: clamp(180px, 58vw, 260px); }
+  #tab-home .day.selected{ outline-width: 2px; }
+}

@@ -1,0 +1,287 @@
+  /* ==========================================================================
+     Bayhan Mini-App — Minimal, conflict-free CSS
+     Replaces older styles to avoid collisions.
+     ========================================================================== */
+
+  /* =============== TOKENS =============== */
+  :root{
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #101114;
+    --muted: #778191;
+    --primary: #2ea6ff;
+    --primary-600: #1f8fe0;
+    --border: #e5e7eb;
+    --radius: 16px;
+    --shadow: 0 6px 20px rgba(16,17,20,.06);
+
+    /* Figma-specific (home) */
+    --fig-text: #27343B;
+    --fig-muted40: rgba(39,52,59,.40);
+    --fig-line6: rgba(39,52,59,.06);
+    --fig-brand: #276D73;
+    --fig-warm: #BEA185;
+    --fig-radius: 8px;
+    --fig-radius-sm: 4px;
+    --fig-shadow: 0 6px 20px rgba(16,17,20,.06);
+
+    /* Bottom nav */
+    --nav-active: #276D73;
+    --nav-inactive: rgba(39,109,115,.30);
+    --nav-line: rgba(39,52,59,.06);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1012; --surface:#14161a; --text:#e9edf2; --muted:#9aa4b2;
+      --border:#23262d; --shadow:none;
+    }
+  }
+
+  /* =============== RESET / BASE =============== */
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; }
+  a{ color: var(--primary); text-decoration:none; }
+  h3{ margin:4px 0 6px; font: 500 24px/24px system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; color: var(--fig-text); }
+
+  /* =============== LAYOUT =============== */
+  .page{ padding:12px 12px calc(72px + env(safe-area-inset-bottom)); max-width:min(100%, 560px); margin:0 auto; }
+  .tab{ display:none; } .tab.active{ display:block; }
+  .section-header{ display:flex; align-items:center; justify-content:space-between; margin:8px 0 12px; }
+  .muted{ color: var(--muted); }
+
+  /* AppBar */
+  .appbar{ position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--border); }
+  .appbar__title{ font-weight:700; }
+  .appbar__link{ font-size:14px; color:var(--muted); }
+
+  /* =============== BOTTOM NAV (4 icons, exact spacing) =============== */
+  .tabbar{
+    position: fixed; left:0; right:0; bottom:0; z-index:30;
+    height: calc(48px + env(safe-area-inset-bottom));
+    background:#fff; border-top:1px solid var(--nav-line);
+    display:flex; align-items:center; justify-content:center;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tabbar-inner{ width:276px; height:24px; display:flex; align-items:center; justify-content:center; gap:60px; }
+  .tabbar button{
+    width:24px; height:24px; background:transparent; border:0; padding:0; margin:0;
+    cursor:pointer; color: var(--nav-inactive); display:grid; place-items:center;
+  }
+  .tabbar button.active{ color: var(--nav-active); }
+  .nav-ico{ width:24px; height:24px; background: currentColor; display:block; }
+  /* by default expect icons placed at /icons/*.svg; adjust if needed */
+  .i-home     { -webkit-mask: url("/icons/home.svg") center/contain no-repeat;     mask: url("/icons/home.svg") center/contain no-repeat; }
+  .i-key      { -webkit-mask: url("/icons/key.svg") center/contain no-repeat;      mask: url("/icons/key.svg") center/contain no-repeat; }
+  .i-exchange { -webkit-mask: url("/icons/exchange.svg") center/contain no-repeat; mask: url("/icons/exchange.svg") center/contain no-repeat; }
+  .i-user     { -webkit-mask: url("/icons/user.svg") center/contain no-repeat;     mask: url("/icons/user.svg") center/contain no-repeat; }
+  @media (max-width: 390px){ .tabbar-inner{ gap:48px; } }
+  @media (max-width: 340px){ .tabbar-inner{ gap:40px; } }
+
+  /* =============== COMPONENTS =============== */
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
+  .pad{ padding:12px; }
+  .btn{ border:1px solid var(--border); background:var(--surface); color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer; }
+  .btn:disabled{ opacity:.6; cursor:not-allowed; }
+  .btn-primary{ background: var(--primary); color:#fff; border:0; }
+  .btn-primary:active{ background: var(--primary-600); }
+  .check{ display:flex; align-items:center; gap:8px; color:var(--muted); }
+  .sticky-actions{ position:sticky; bottom:calc(60px + env(safe-area-inset-bottom)); background:transparent; backdrop-filter:saturate(180%) blur(8px); }
+  .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .gallery img{ width:100%; border-radius:10px; display:block; aspect-ratio:4/3; object-fit:cover; }
+  .meta{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; color:var(--muted); font-size:14px; }
+  .list{ list-style:none; padding-left:0; } .list li{ padding:10px 0; border-bottom:1px dashed var(--border); }
+
+  /* =============== WEEKLY CALENDAR (booking view) =============== */
+  .calendar-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .week{ padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); font-size:14px; }
+  .week .range{ font-weight:600; }
+  .week.available{ border-color: var(--primary); }
+  .week.priority{ border-color: #a855f7; }
+  .week.pending{ opacity:.8; }
+  .week.confirmed{ background:#10b98122; border-color:#10b981; }
+  .week.blocked{ opacity:.45; text-decoration: line-through; }
+  .week.selected{ outline:3px solid var(--primary); }
+
+  /* =============== HOME (Figma-aligned monthly calendar) =============== */
+  #tab-home .home-card{ background:#fff; border:1px solid var(--fig-line6); border-radius:var(--fig-radius); box-shadow:var(--fig-shadow); padding:12px; display:grid; gap:12px; }
+  #tab-home .home-title{ font: 500 clamp(28px, 6.2vw, 36px) / clamp(36px, 8vw, 48px) system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; color: var(--fig-text); }
+  #tab-home .home-cover{ position:relative; overflow:hidden; border-radius: var(--fig-radius); }
+  #tab-home .home-cover img{ display:block; width:100%; height: clamp(180px, 58vw, 300px); object-fit:cover; }
+  #tab-home .home-cover-count{ position:absolute; right:10px; bottom:10px; min-width:56px; height:26px; padding:6px 10px; display:flex; align-items:center; justify-content:center; background:rgba(39,52,59,.30); backdrop-filter: blur(5px); border-radius:4px; color:#fff; font: 400 14px/14px system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; }
+  #tab-home .home-meta{ display:grid; gap:20px; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--fig-line6); border-bottom:1px solid var(--fig-line6); padding:16px 0; }
+  #tab-home .home-meta .line{ display:flex; flex-direction:column; gap:6px; }
+  #tab-home .home-meta .value{ font: 400 20px/20px system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; color: var(--fig-text); }
+  #tab-home .home-meta .label{ font: 600 16px/16px "Raleway", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, sans-serif; color: var(--fig-text); }
+  #tab-home .month-head{ display:flex; align-items:center; justify-content:center; gap:10px; }
+  #tab-home #month-label{ color: var(--fig-brand); font: 400 16px/16px system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; }
+
+  #tab-home .month-grid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; justify-content:stretch; }
+  #tab-home .month-grid .dow{ text-align:center; color:var(--fig-muted40); font: 400 12px/12px system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; padding:6px 0; }
+  #tab-home .day{ width:100%; aspect-ratio:1/1; border:1px solid var(--fig-line6); border-radius: var(--fig-radius-sm); background:#fff; color: var(--fig-text); font: 400 clamp(12px,3.3vw,16px)/1 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; display:flex; align-items:center; justify-content:center; position:relative; user-select:none; }
+  #tab-home .day.out{ opacity:.35; }
+  #tab-home .day.available{ border-color: var(--fig-brand); cursor:pointer; }
+  #tab-home .day.priority{ border-color: var(--fig-warm); background: color-mix(in oklab, var(--fig-warm) 10%, white); cursor:pointer; }
+  #tab-home .day.locked{ color: var(--fig-text); background: color-mix(in oklab, var(--fig-warm) 10%, white); }
+  #tab-home .day.locked::after{ content:""; position:absolute; right:6px; bottom:6px; width:16px; height:16px; background: var(--fig-warm);
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path fill="black" d="M4 7V5.5A4 4 0 0 1 12 5.5V7h1a1 1 0 0 1 1 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1h1zm2 0h4V5.5A2 2 0 0 0 6 5.5V7z"/></svg>') center/contain no-repeat;
+            mask:         url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path fill="black" d="M4 7V5.5A4 4 0 0 1 12 5.5V7h1a1 1 0 0 1 1 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1h1zm2 0h4V5.5A2 2 0 0 0 6 5.5V7z"/></svg>') center/contain no-repeat; }
+  #tab-home .day.selected{ outline:3px solid var(--fig-brand); }
+
+  /* Manager + Map */
+  #tab-home .manager{ display:flex; align-items:center; justify-content:space-between; gap:56px; }
+  #tab-home .manager .muted{ color: var(--fig-text); opacity:.8; font: 500 16px/16px "Raleway", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, sans-serif; }
+  #tab-home .manager .btn{ width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center; }
+  #tab-home .map iframe{ width:100%; height: clamp(200px, 58vw, 240px); border:0; border-radius:4px; }
+
+  /* Responsive tweaks for home */
+  @media (max-width: 420px){
+    #tab-home .home-meta{ grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; }
+    #tab-home .manager{ gap:20px; }
+  }
+  @media (max-width: 380px){
+    #tab-home .day.selected{ outline-width:2px; }
+  }
+/* === Bottom nav icons (robust mask) === */
+.tabbar button{ color: var(--nav-inactive); }
+.tabbar button.active{ color: var(--nav-active); }
+
+.nav-ico{
+  width: 24px; height: 24px; display: block;
+  background-color: currentColor;
+
+  /* важные параметры маски — без них WebView может «молчать» */
+  -webkit-ma: no-repesk-repeatat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+
+/* используем ОТНОСИТЕЛЬНЫЕ пути (без ведущего /) */
+.i-home     { -webkit-mask-image: url("icons/home.svg");     mask-image: url("icons/home.svg"); }
+.i-key      { -webkit-mask-image: url("icons/key.svg");      mask-image: url("icons/key.svg"); }
+.i-exchange { -webkit-mask-image: url("icons/exchange.svg"); mask-image: url("icons/exchange.svg"); }
+.i-user     { -webkit-mask-image: url("icons/user.svg");     mask-image: url("icons/user.svg"); }
+.i-home     { -webkit-mask-image: url("icons/home.svg");     mask-image: url("icons/home.svg"); }
+.i-key      { -webkit-mask-image: url("icons/key.svg");      mask-image: url("icons/key.svg"); }
+.i-exchange { -webkit-mask-image: url("icons/exchange.svg"); mask-image: url("icons/exchange.svg"); }
+.i-user     { -webkit-mask-image: url("icons/user.svg");     mask-image: url("icons/user.svg"); }
+/* Заголовок + орнамент */
+#tab-home .home-title-row{
+  display:flex; align-items:flex-start; justify-content:space-between;
+  padding: 8px 0 0;
+}
+#tab-home .home-ornament{ width:56px; height:56px; object-fit:contain; opacity:.35; }
+
+/* Кнопка «Забронировать» — контурная */
+.btn.btn-outline{
+  height: 40px; width: 100%;
+  border-radius: 8px;
+  border: 1px solid #276D73;
+  background: #fff; color: #276D73;
+  font-weight: 500;
+}
+
+/* Менеджер и иконки */
+#tab-home .manager{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+#tab-home .mgr-name{ color:#27343B; font: 500 16px/16px "Raleway",system-ui,sans-serif; }
+#tab-home .mgr-note{ color: rgba(39,52,59,.55); font-size: 12px; }
+#tab-home .mgr-actions{ display:flex; gap:12px; }
+#tab-home .mgr-btn{ width:32px; height:32px; border-radius:8px; display:grid; place-items:center; background:#F3F6F7; border:1px solid rgba(39,52,59,.10); }
+#tab-home .ico{ width:18px; height:18px; display:block; background:#276D73; }
+#tab-home .i-phone{   -webkit-mask:url("/assets/phone.svg") center/contain no-repeat;    mask:url("/assets/phone.svg") center/contain no-repeat; }
+#tab-home .i-wa{      -webkit-mask:url("/assets/whatsapp.svg") center/contain no-repeat; mask:url("/assets/whatsapp.svg") center/contain no-repeat; }
+#tab-home .i-tg{      -webkit-mask:url("/assets/telegram.svg") center/contain no-repeat; mask:url("/assets/telegram.svg") center/contain no-repeat; }
+/* чтобы #home-month тоже стал сеткой, а не только .month-grid */
+#home-month{
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0,1fr));
+  gap: 6px;
+}
+#home-month .dow{
+  text-align:center;
+  color: rgba(39,52,59,.40);
+  font: 400 12px/12px system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif;
+  padding: 6px 0;
+}
+#home-month .day{
+  width:100%;
+  aspect-ratio:1/1;
+  border:1px solid rgba(39,52,59,.06);
+  border-radius:4px;
+  background:#fff;
+  color:#27343B;
+  font: 400 15px/1 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; user-select:none;
+}
+#home-month .day.out{ opacity:.35; }
+#home-month .day.available{ border-color:#276D73; cursor:pointer; }
+#home-month .day.priority{ border-color:#BEA185; background: color-mix(in oklab, #BEA185 10%, white); cursor:pointer; }
+#home-month .day.locked{ background: color-mix(in oklab, #BEA185 10%, white); }
+#home-month .day.locked::after{
+  content:""; position:absolute; right:6px; bottom:6px; width:14px; height:14px; background:#BEA185;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="black" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>') center/contain no-repeat;
+          mask:         url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="black" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>') center/contain no-repeat;
+}
+#home-month .day.selected{ outline: 3px solid #276D73; }
+/* --- Макет: заголовок + орнамент --- */
+#tab-home .home-title-row{
+  display:flex; align-items:flex-start; justify-content:space-between;
+  padding: 8px 0 0;
+}
+#tab-home .home-ornament{ width:56px; height:56px; opacity:.35; object-fit:contain; }
+
+/* --- Макет: блок Локация + 3 показателя под ней --- */
+#tab-home .home-meta{
+  display:grid; gap:20px; grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid rgba(39,52,59,.06);
+  border-bottom:1px solid rgba(39,52,59,.06);
+  padding:14px 0;
+}
+#tab-home .home-meta .line{ display:flex; flex-direction:column; gap:6px; }
+#tab-home .home-meta .value{ font: 400 20px/20px system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; color:#27343B; }
+#tab-home .home-meta .label{ font: 600 12px/12px "Raleway",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; color:#27343B; opacity:.6; }
+
+/* первая «Локация» на всю ширину и с разделителем снизу */
+#tab-home .home-meta .line:first-child{ grid-column:1/-1; padding-bottom:14px; border-bottom:1px solid rgba(39,52,59,.06); }
+
+/* --- Макет: месячный календарь (точно как слева) --- */
+#home-month{
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px;
+}
+#home-month .dow{
+  text-align:center; color:rgba(39,52,59,.40);
+  font:400 12px/12px system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; padding:6px 0;
+}
+#home-month .day{
+  width:100%; aspect-ratio:1/1; border:1px solid rgba(39,52,59,.06);
+  border-radius:4px; background:#fff; color:#27343B; font:400 15px/1 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif;
+  display:flex; align-items:center; justify-content:center; position:relative; user-select:none;
+}
+#home-month .day.out{ opacity:.35; }
+#home-month .day.available{ border-color:#276D73; cursor:pointer; }
+#home-month .day.priority{ border-color:#BEA185; background: color-mix(in oklab, #BEA185 10%, white); cursor:pointer; }
+#home-month .day.locked{ background: color-mix(in oklab, #BEA185 10%, white); }
+#home-month .day.locked::after{
+  content:""; position:absolute; right:6px; bottom:6px; width:14px; height:14px; background:#BEA185;
+  -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="black" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>') center/contain no-repeat;
+          mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="black" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>') center/contain no-repeat;
+}
+#home-month .day.selected{ outline:3px solid #276D73; }
+
+/* --- Макет: кнопка «Забронировать» (контурная бирюзовая) --- */
+.btn.btn-outline{
+  height:40px; width:100%; border-radius:8px;
+  border:1px solid #276D73; background:#fff; color:#276D73; font-weight:500;
+}
+
+/* --- Макет: блок «Контакт управляющего» --- */
+#tab-home .manager{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+#tab-home .mgr-name{ color:#27343B; font:500 16px/16px "Raleway",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif; }
+#tab-home .mgr-note{ color:rgba(39,52,59,.55); font-size:12px; }
+#tab-home .mgr-actions{ display:flex; gap:12px; }
+#tab-home .mgr-btn{ width:32px; height:32px; border-radius:8px; display:grid; place-items:center; background:#F3F6F7; border:1px solid rgba(39,52,59,.10); }
+#tab-home .ico{ width:18px; height:18px; display:block; background:#276D73; }
+#tab-home .i-phone{   -webkit-mask:url("/assets/phone.svg") center/contain no-repeat;    mask:url("/assets/phone.svg") center/contain no-repeat; }
+#tab-home .i-wa{      -webkit-mask:url("/assets/whatsapp.svg") center/contain no-repeat; mask:url("/assets/whatsapp.svg") center/contain no-repeat; }
+#tab-home .i-tg{      -webkit-mask:url("/assets/telegram.svg") center/contain no-repeat; mask:url("/assets/telegram.svg") center/contain no-repeat; }

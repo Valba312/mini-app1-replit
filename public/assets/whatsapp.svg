@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .bg{fill:#1f6f6b;}
+      .line{fill:none;stroke:#ffffff;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;}
+      .fill{fill:#ffffff;}
+    </style>
+  </defs>
+  <circle class="bg" cx="32" cy="32" r="28"/>
+  <!-- chat bubble ring -->
+  <circle cx="32" cy="32" r="13" class="line"/>
+  <path d="M24 44l2-5" class="line"/>
+  <!-- handset inside bubble -->
+  <path d="M27 26c2 5 7 10 12 12" class="line"/>
+  <path d="M26 30l4-2" class="line"/>
+  <path d="M38 41l4-2" class="line"/>
+</svg>

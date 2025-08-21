@@ -1,0 +1,25 @@
+{
+  "name": "bayhan-miniapp",
+  "version": "1.0.0",
+  "description": "Bayhan Mini-App (Telegram WebApp) — booking & exchange for co-owners",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": [
+    "telegram",
+    "webapp",
+    "mini app",
+    "booking",
+    "real estate"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "telegraf": "^4.16.3"
+  }
+}

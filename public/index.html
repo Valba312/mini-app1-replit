@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bayhan Mini-App</title>
+
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Raleway:wght@500;600&display=swap" rel="stylesheet" />
+
+    <!-- Стили -->
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/figma-home.css" />
+    <link rel="stylesheet" href="/figma-booking.css">
+
+    <!-- Telegram WebApp -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <!-- Встроенный SVG-спрайт (если нужен) -->
+    <div hidden><object data="/icons.svg" type="image/svg+xml"></object></div>
+
+    <!-- Верхняя панель -->
+    <header class="appbar">
+      <div class="appbar__title">Bayhan</div>
+      <a class="appbar__link" href="/admin" target="_blank" rel="noopener">Админ-панель</a>
+    </header>
+
+    <main class="page">
+      <!-- Главная -->
+      <section id="tab-home" class="tab active">
+        <div id="home-card" class="card pad home-card">
+
+          <!-- Заголовок + орнамент -->
+          <div class="home-title-row">
+            <div class="home-title" id="home-title">—</div>
+            <img class="home-ornament" src="/assets/ornament.svg" alt="">
+          </div>
+
+          <!-- Обложка -->
+          <div class="home-cover">
+            <img id="home-cover-img" alt="" />
+            <div class="home-cover-count" id="home-cover-count">1 / 1</div>
+          </div>
+
+          <!-- Локация / Площадь / Комнаты / Доля -->
+          <div class="home-meta" id="home-meta"></div>
+
+          <!-- Календарь -->
+          <h3>Даты бронирования</h3>
+          <div class="month-head">
+            <button id="month-prev" class="btn">‹</button>
+            <div id="month-label">—</div>
+            <button id="month-next" class="btn">›</button>
+          </div>
+          <div id="home-month"></div>
+
+          <!-- Кнопки -->
+          <div class="actions" style="margin-top:10px; gap:8px">
+            <button id="home-book-btn" class="btn btn-outline" disabled>Забронировать</button>
+            <button class="btn" onclick="switchTab('exchange')">Обменять неделю</button>
+          </div>
+
+          <!-- Контакт управляющего -->
+          <div class="manager" id="home-manager" style="margin-top:12px"></div>
+
+          <!-- Карта -->
+          <h3 style="margin-top:12px">Карта расположения</h3>
+          <div class="map" id="home-map"></div>
+        </div>
+      </section>
+
+      <!-- Бронирование -->
+      <section id="tab-booking" class="tab">
+        <div class="booking-page">
+
+          <div class="booking-header">
+            <div class="booking-header-inner">
+              <div class="booking-title">Бронирование</div>
+              <button class="booking-back" id="bk-gift" title="Подарок"><span class="ico"></span></button>
+            </div>
+
+            <div class="booking-tabs">
+              <button class="booking-tab active" id="bk-tab-dates">Даты</button>
+              <button class="booking-tab" id="bk-tab-history">История</button>
+            </div>
+          </div>
+
+          <!-- блок календаря -->
+          <div>
+            <div class="booking-month-head">
+              <button class="btn" id="bk-prev">‹</button>
+              <div class="booking-month-label" id="bk-label">—</div>
+              <button class="btn" id="bk-next">›</button>
+            </div>
+            <div id="booking-grid"></div>
+          </div>
+
+          <!-- история заявок -->
+          <div id="booking-history" class="card pad" style="display:none"></div>
+
+          <!-- нижняя панель действий -->
+          <div class="booking-actions">
+            <button class="btn-reset" id="bk-reset">Сбросить даты</button>
+            <button class="btn-book" id="bk-book" disabled>Забронировать</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Обмен -->
+      <section id="tab-exchange" class="tab">
+        <h2>Обмен неделями</h2>
+        <div id="exchange-panel" class="card pad"></div>
+      </section>
+
+      <!-- История -->
+      <section id="tab-history" class="tab">
+        <h2>История</h2>
+        <div id="history"></div>
+      </section>
+
+      <!-- Профиль -->
+      <section id="tab-profile" class="tab">
+        <h2>Профиль</h2>
+        <div id="profile"></div>
+      </section>
+    </main>
+
+    <!-- Нижняя навигация -->
+    <nav class="tabbar">
+      <div class="tabbar-inner">
+        <button data-tab="home" class="active"><span class="nav-ico i-home"></span></button>
+        <button data-tab="booking"><span class="nav-ico i-key"></span></button>
+        <button data-tab="exchange"><span class="nav-ico i-exchange"></span></button>
+        <button data-tab="profile"><span class="nav-ico i-user"></span></button>
+      </div>
+    </nav>
+
+    <!-- Скрипты -->
+    <script src="/js/helpers.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/calendar.js"></script>
+    <script src="/js/monthly.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,289 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "telegram_id": null,
+      "name": "Admin",
+      "username": "admin",
+      "email": null,
+      "phone": null,
+      "language": "ru",
+      "is_admin": true,
+      "created_at": 1755662649749
+    },
+    {
+      "id": 2,
+      "telegram_id": null,
+      "name": "Алиса",
+      "username": "alice",
+      "email": null,
+      "phone": null,
+      "language": "ru",
+      "is_admin": false,
+      "created_at": 1755662649749
+    },
+    {
+      "id": 3,
+      "telegram_id": null,
+      "name": "Боб",
+      "username": "bob",
+      "email": null,
+      "phone": null,
+      "language": "ru",
+      "is_admin": false,
+      "created_at": 1755662649749
+    },
+    {
+      "id": 4,
+      "telegram_id": 1039882946,
+      "name": "GG",
+      "username": "Prostfakt",
+      "email": null,
+      "phone": null,
+      "language": "ru",
+      "is_admin": false,
+      "created_at": 1755663191378
+    },
+    {
+      "id": 5,
+      "telegram_id": 777000,
+      "name": "Dev User",
+      "username": null,
+      "email": null,
+      "phone": null,
+      "language": "en",
+      "is_admin": false,
+      "created_at": 1755663199398
+    }
+  ],
+  "properties": [
+    {
+      "id": 1,
+      "title": "Villa Bayhan Bodrum",
+      "location": "Bodrum, Turkey",
+      "rooms": 4,
+      "area": 220,
+      "status_share": "1/8 совладения",
+      "manager_contact": "+90 555 000 0000",
+      "lat": 37.0344,
+      "lng": 27.4305,
+      "capacity": 8,
+      "description": "Современная вилла с бассейном и видом на море.",
+      "gallery": [
+        "https://images.unsplash.com/photo-1505692069463-c4558f04e53b?q=80&w=1600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?q=80&w=1600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1600&auto=format&fit=crop"
+      ]
+    }
+  ],
+  "ownerships": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "property_id": 1,
+      "share": "1/8"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "property_id": 1,
+      "share": "1/8"
+    }
+  ],
+  "slots": [
+    {
+      "id": 1,
+      "property_id": 1,
+      "week_start": "2025-08-18",
+      "week_end": "2025-08-24",
+      "is_priority": true,
+      "blocked": false
+    },
+    {
+      "id": 2,
+      "property_id": 1,
+      "week_start": "2025-08-25",
+      "week_end": "2025-08-31",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 3,
+      "property_id": 1,
+      "week_start": "2025-09-01",
+      "week_end": "2025-09-07",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 4,
+      "property_id": 1,
+      "week_start": "2025-09-08",
+      "week_end": "2025-09-14",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 5,
+      "property_id": 1,
+      "week_start": "2025-09-15",
+      "week_end": "2025-09-21",
+      "is_priority": false,
+      "blocked": true
+    },
+    {
+      "id": 6,
+      "property_id": 1,
+      "week_start": "2025-09-22",
+      "week_end": "2025-09-28",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 7,
+      "property_id": 1,
+      "week_start": "2025-09-29",
+      "week_end": "2025-10-05",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 8,
+      "property_id": 1,
+      "week_start": "2025-10-06",
+      "week_end": "2025-10-12",
+      "is_priority": true,
+      "blocked": false
+    },
+    {
+      "id": 9,
+      "property_id": 1,
+      "week_start": "2025-10-13",
+      "week_end": "2025-10-19",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 10,
+      "property_id": 1,
+      "week_start": "2025-10-20",
+      "week_end": "2025-10-26",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 11,
+      "property_id": 1,
+      "week_start": "2025-10-27",
+      "week_end": "2025-11-02",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 12,
+      "property_id": 1,
+      "week_start": "2025-11-03",
+      "week_end": "2025-11-09",
+      "is_priority": true,
+      "blocked": false
+    },
+    {
+      "id": 13,
+      "property_id": 1,
+      "week_start": "2025-11-10",
+      "week_end": "2025-11-16",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 14,
+      "property_id": 1,
+      "week_start": "2025-11-17",
+      "week_end": "2025-11-23",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 15,
+      "property_id": 1,
+      "week_start": "2025-11-24",
+      "week_end": "2025-11-30",
+      "is_priority": false,
+      "blocked": false
+    },
+    {
+      "id": 16,
+      "property_id": 1,
+      "week_start": "2025-12-01",
+      "week_end": "2025-12-07",
+      "is_priority": false,
+      "blocked": false
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "property_id": 1,
+      "slot_id": 2,
+      "status": "confirmed",
+      "created_at": 1755662649750
+    },
+    {
+      "id": 2,
+      "user_id": 5,
+      "property_id": 1,
+      "slot_id": 8,
+      "status": "pending",
+      "holiday_request": false,
+      "created_at": 1755663297717
+    },
+    {
+      "id": 3,
+      "user_id": 5,
+      "property_id": 1,
+      "slot_id": 1,
+      "status": "pending",
+      "holiday_request": false,
+      "created_at": 1755668124910
+    },
+    {
+      "id": 4,
+      "user_id": 5,
+      "property_id": 1,
+      "slot_id": 4,
+      "status": "pending",
+      "holiday_request": false,
+      "created_at": 1755687034213
+    },
+    {
+      "id": 5,
+      "user_id": 5,
+      "property_id": 1,
+      "slot_id": 15,
+      "status": "pending",
+      "holiday_request": false,
+      "created_at": 1755688717244
+    },
+    {
+      "id": 6,
+      "user_id": 5,
+      "property_id": 1,
+      "slot_id": 6,
+      "status": "pending",
+      "holiday_request": false,
+      "created_at": 1755688972303
+    },
+    {
+      "id": 7,
+      "user_id": 5,
+      "property_id": 1,
+      "slot_id": 3,
+      "status": "pending",
+      "holiday_request": false,
+      "created_at": 1755689020475
+    }
+  ],
+  "exchanges": [],
+  "notifications": []
+}

@@ -1,0 +1,1 @@
+Assets are loaded from remote URLs (Unsplash) in seed data.

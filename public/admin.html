@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Bayhan</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style> body { max-width: 980px; margin: 0 auto; padding: 16px; } .row{display:flex; gap:10px; align-items:center;} input,select{padding:8px;border:1px solid var(--border); border-radius:8px;} </style>
+</head>
+<body>
+  <h1>Админ‑панель</h1>
+  <p>Все действия требуют секрет в заголовке <code>X-Admin-Secret</code>.</p>
+  <section>
+    <h2>Создать слоты</h2>
+    <div class="row">
+      <label>propertyId <input id="pid" type="number" value="1"></label>
+      <label>startDate <input id="start" type="date"></label>
+      <label>weeks <input id="weeks" type="number" value="12"></label>
+      <button id="gen">Сгенерировать</button>
+    </div>
+    <small>Пример: приоритетные недели можно передать через API (см. README).</small>
+    <pre id="out"></pre>
+  </section>
+  <script>
+  const SECRET = prompt('Введите X-Admin-Secret') || '';
+  const req = (url, method='GET', body=null) => fetch(url, { method, headers: { 'Content-Type':'application/json', 'X-Admin-Secret': SECRET }, body: body?JSON.stringify(body):null }).then(r=>r.json());
+
+  document.getElementById('gen').onclick = async () => {
+    const pid = Number(document.getElementById('pid').value);
+    const start = document.getElementById('start').value;
+    const weeks = Number(document.getElementById('weeks').value);
+    const r = await req('/api/admin/slots/generate', 'POST', { propertyId: pid, startDate: start, weeks });
+    document.getElementById('out').textContent = JSON.stringify(r, null, 2);
+    alert('Готово: добавлено ' + (r.added?.length||0) + ' слотов');
+  };
+  document.getElementById('assign').onclick = async () => {
+  const ouid = Number(document.getElementById('ouid').value);
+  const opid = Number(document.getElementById('opid').value);
+  const oshare = document.getElementById('oshare').value;
+  const r = await req('/api/admin/ownerships', 'POST', { userId: ouid, propertyId: opid, share: oshare });
+  document.getElementById('out2').textContent = JSON.stringify(r, null, 2);
+  alert('Готово');
+};
+
+  </script>
+<section>
+  <h2>Назначить владение пользователю</h2>
+  <div class="row">
+    <label>userId <input id="ouid" type="number" placeholder="id пользователя"></label>
+    <label>propertyId <input id="opid" type="number" value="1"></label>
+    <label>share <input id="oshare" type="text" value="1/8"></label>
+    <button id="assign">Назначить</button>
+  </div>
+  <pre id="out2"></pre>
+</section>
+
+</body>
+</html>
